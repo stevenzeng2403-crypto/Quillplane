@@ -1,0 +1,42 @@
+name: Publish Quillplane Han 2.2.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-2.2.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'stevenzeng2403-crypto/Quillplane' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VERSION_COMMIT: 27191d670bfb6c62bd84dd6a5e0821029a3f9860
+    steps:
+      - name: Retrieve and check the two public assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$VERSION_COMMIT"
+          curl -fsSL --retry 3 "$url/docs/index.html" -o Quillplane-Han22.html
+          curl -fsSL --retry 3 "$url/downloads/Quillplane-Han22-Windows.zip" -o Quillplane-Han22-Windows.zip
+          echo '6d9e9f487e7a6675e9940004398600ba3eafeaed3f3417039ccb3df48c251b88  Quillplane-Han22.html' | sha256sum --check
+          echo '795cc9d19ea6a6fdf447604a027ef295d33cfc7475f8d815a8c783454f10542f  Quillplane-Han22-Windows.zip' | sha256sum --check
+      - name: Publish v2.2.0 once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v2.2.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'The release already exists.'
+            exit 0
+          fi
+          gh release create v2.2.0 Quillplane-Han22.html Quillplane-Han22-Windows.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$VERSION_COMMIT" \
+            --title "Quillplane Han 2.2.0 · 纸羽" \
+            --notes "新增六字笔迹校准、部件变化、书写速度和跨字牵丝。Windows 版解压后运行 Quillplane.exe（未签名）。单文件版请下载到本地，用 Edge 或 Chrome 打开。两个版本均可离线使用。"
+          gh release view v2.2.0 --repo "$GITHUB_REPOSITORY" --json assets,isDraft --jq '(.isDraft == false) and (.assets | length == 2)' | grep -x true
