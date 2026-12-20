@@ -1,0 +1,19 @@
+# Keep private notes and calibration files outside the repository.
+*.quill.json
+*.hand.json
+.env
+.env.*
+*.pem
+*.key
+
+# Local and generated files
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+/test-data/
+/Quillplane.html
+/test.html
+/Quillplane.exe
+*.zip

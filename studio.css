@@ -1,0 +1,38 @@
+#studio{width:min(810px,95vw);max-height:94dvh;overflow:auto}
+.studioBody{padding:20px 24px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+.studioLabel,#studio label,#hanPanel label:not(.check){display:flex;align-items:center;justify-content:space-between;font-size:13px}
+#studio label{margin:14px 0 6px}
+#studio output,#hanPanel output,#progressMark{font-variant-numeric:tabular-nums;font-size:12px;color:var(--blue)}
+#sq{position:relative;width:100%;max-width:min(340px,45vh);margin:0 auto}
+#trainPad{width:100%;display:block;touch-action:none;cursor:crosshair;border-radius:9px;outline:1px solid #e5dece;user-select:none;-webkit-user-select:none}
+#padWater{position:absolute;right:5%;top:3%;color:#9a7b58;font-family:KaiTi,serif;font-size:24px;pointer-events:none}
+.targets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:13px 0}
+.targets button{font-size:17px;position:relative;background:#f3f6fb;min-width:0;border:1px solid transparent}
+.targets button[aria-pressed=true]{background:var(--tint);border-color:#5e82dc;color:var(--blue)}
+.targets .complete:after{content:"";width:6px;height:6px;position:absolute;top:3px;right:4px;border-radius:50%;background:#20a272}
+.studioFoot{border-top:1px solid var(--line);padding:12px 22px;position:sticky;bottom:0;background:white}
+#eraseProfile{color:#a43d2b}
+#studio .padTools{margin-top:12px;gap:3px}
+#studio button{font-size:13px;padding:8px 10px}
+#studio .targets button{font-size:18px;padding:5px}
+.writingPaper{background:#fffdf6;border:1px solid #eee6d6;border-radius:10px;margin:13px 0 10px;padding:11px 14px 4px}
+.writingPaper small{font-size:12px;color:#786953;display:block}
+.writingPaper canvas{display:block;width:100%;margin:1px 0 9px;border-bottom:1px solid #dde1df}
+#studio p,#padMessage,#traits,#profileMsg,#profileLabel{color:var(--sub);font-size:12px;line-height:1.65;margin:9px 0 0}
+#studio p{margin:13px 0}
+#studio .warn,#profileMsg{color:#a24c22}
+#traits{background:var(--surface);border-radius:7px;padding:9px 12px}
+#profileLabel{margin-top:4px}
+#hanPanel{padding-top:1px}
+#hanPanel .check{margin:8px 0 0}
+#hanPanel .check[hidden],#hanPanel [hidden]{display:none}
+#openStudio{margin-top:12px;width:100%;min-height:36px;background:#eaf0ff;color:#234bbb;font-size:13px}
+#openStudio:hover{background:#dce6ff}
+#studio .profileIO{flex-wrap:wrap}
+#linksHelp{color:var(--sub);font-size:11px;margin-top:3px;line-height:1.5}
+@media(max-width:700px){
+ .studioBody{grid-template-columns:minmax(0,1fr);padding:16px;gap:20px}
+ #sq{max-width:300px}
+ .studioFoot{padding:10px;gap:4px}#studio button{font-size:12px;padding:7px 8px}
+ #studio .studioFoot button{white-space:normal}
+}

@@ -1,0 +1,35 @@
+<dialog id="studio" aria-labelledby="studioHeading">
+  <div class="bar"><h2 id="studioHeading" data-t="studioTitle" data-icon="pen"></h2>
+    <button class="close" data-tip="close" data-icon="close"></button>
+  </div>
+  <div class="studioBody">
+    <div class="writeSide">
+      <div class="studioLabel"><b data-t="writeNatural"></b><span id="progressMark"></span></div>
+      <div class="targets" id="targets" role="group" aria-label="样字 / Samples"></div>
+      <div id="sq"><canvas id="trainPad" width="720" height="720" aria-label="手写区 / Writing pad"></canvas>
+        <span id="padWater" aria-hidden="true"></span></div>
+      <div class="flex padTools"><button id="undoLine" data-icon="undo" data-t="undoLine"></button>
+        <button id="clearLines" data-t="redraw"></button><div class="spacer"></div>
+        <button id="keepChar" class="primary" data-t="keepChar"></button></div>
+      <div id="padMessage" role="status"></div>
+    </div>
+    <div class="trySide">
+      <div class="studioLabel"><b data-t="previewNew"></b></div>
+      <div class="writingPaper">
+        <small data-t="normalPen"></small><canvas id="tryBase" width="760" height="124"></canvas>
+        <small data-t="myPen"></small><canvas id="tryNew" width="760" height="124"></canvas>
+      </div>
+      <div id="traits"></div>
+      <label for="trialMix"><span data-t="influence"></span><output id="mixMark"></output></label>
+      <input type="range" id="trialMix" min="0" max="100" step="1" value="90">
+      <p data-t="trainingNote"></p>
+      <div class="flex profileIO"><button id="loadProfile" class="border" data-icon="folder" data-t="loadProfile"></button>
+        <button id="saveProfile" class="border" data-icon="save" data-t="saveProfile"></button>
+        <input type="file" id="profileFile" accept=".json,application/json" hidden></div>
+      <div id="profileMsg" role="status"></div>
+    </div>
+  </div>
+  <div class="studioFoot flex"><button id="eraseProfile" data-t="eraseProfile"></button>
+    <div class="spacer"></div><button class="close" data-t="cancelProfile"></button>
+    <button id="applyProfile" data-t="applyProfile" class="primary"></button></div>
+</dialog>
