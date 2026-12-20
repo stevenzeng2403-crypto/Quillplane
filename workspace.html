@@ -1,0 +1,52 @@
+<input id="pickPhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<dialog id="inlineDialog">
+  <div class="bar">
+    <h2 data-icon="pen" id="editCaption"></h2><div class="spacer"></div>
+    <button id="goLine" data-t="locate"></button>
+    <button class="close" data-tip="close" data-icon="close"></button>
+  </div>
+  <div class="inlineBody">
+    <div id="editTools"></div>
+    <textarea id="draft" spellcheck="false" rows="2" aria-label="编辑 / Edit"></textarea>
+    <div id="quickFields"></div>
+    <div id="editMsg" role="status"></div>
+    <div class="flex">
+      <small data-t="editKey"></small><div class="spacer"></div>
+      <button class="close" data-t="cancelProfile"></button>
+      <button id="commitLine" class="primary" data-t="confirmEdit"></button>
+    </div>
+  </div>
+</dialog>
+<template id="deskPanels">
+ <nav id="toolTabs">
+    <button data-tool="hand" data-t="stylePen"></button>
+    <button data-tool="type" data-t="styleType"></button>
+    <button data-tool="paper" data-t="paper"></button>
+    <button data-tool="camera" data-t="camera"></button>
+ </nav>
+ <div class="group" id="imagePanel">
+    <h3 data-t="customStock"></h3>
+    <button id="importPhoto" data-icon="upload" data-t="photoImport"></button>
+    <small data-t="photoHint"></small>
+    <div id="imageOptions">
+      <div class="flex thumbRow"><img id="paperThumb" alt="">
+        <div><label class="check"><input type="checkbox" id="usePhoto"><span data-t="photoOn"></span></label>
+        <button id="rotatePaper" data-t="quarter"></button><button id="removePaper" data-t="removePaper"></button></div>
+      </div>
+      <select id="photoFit" aria-label="适配 / Fit"><option value="cover" data-t="cover"></option><option value="contain" data-t="contain"></option><option value="stretch" data-t="stretch"></option></select>
+      <div id="photoSliders"></div>
+      <small data-t="projectImage"></small>
+    </div>
+ </div>
+ <div id="capturePanel" class="group">
+    <h3 data-t="cameraTitle"></h3>
+    <div id="sceneList"></div>
+    <div id="sceneOptions">
+      <label for="deskTone" data-t="surface"></label>
+      <select id="deskTone"><option value="oak" data-t="oak"></option><option value="walnut" data-t="walnut"></option><option value="slate" data-t="slate"></option></select>
+      <div id="cameraSliders"></div>
+      <button id="restoreShot" class="wide" data-icon="undo" data-t="restoreShot"></button>
+      <small data-t="shotTip"></small>
+    </div>
+ </div>
+</template>

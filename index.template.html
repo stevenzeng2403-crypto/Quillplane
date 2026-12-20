@@ -128,18 +128,23 @@ dialog .bar{justify-content:space-between}
   #pager select{max-width:148px}#source,#highlight{font-size:16px;padding:14px}
 }
 @media(forced-colors:active){#highlight{display:none}#source{-webkit-text-fill-color:initial;color:CanvasText}}
+@@fonts@@
 @@studio.css@@
+@@workspace.css@@
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
     <svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#284cd5"/><path d="M7 31C18 30 26 25 29 17L22 19 31 14 34 6C21 7 12 14 11 24L24 13Z" fill="white"/><path d="M7 33L25 13" stroke="white" stroke-width="1.4"/></svg>
-    <strong>Quillplane</strong><span class="version">2.2</span>
+    <strong>Quillplane</strong><span class="version">2.3</span>
   </div>
   <span class="offline"><i></i><span data-t="local"></span></span>
   <div class="spacer"></div>
-  <button id="lang">EN</button><b class="divider"></b>
+  <div id="desktopActions">
+   <button id="focus" data-icon="panelL" data-tip="focus"></button>
+   <button id="rightPanel" data-icon="panelR" data-tip="rightPanel"></button>
+  </div><button id="lang">EN</button><b class="divider"></b>
   <button id="open" data-icon="folder" data-t="open"></button>
   <button id="save" data-icon="save" data-t="save"></button>
   <button id="export" class="primary" data-icon="download" data-t="export"></button>
@@ -175,14 +180,19 @@ dialog .bar{justify-content:space-between}
     <div class="bar">
       <div class="switch"><button id="notes" class="selected" data-t="notes"></button><button id="practice" data-t="practice"></button></div>
       <div class="spacer"></div>
+      <button id="undoText" data-icon="undo" data-tip="undoEdit"></button>
+      <button id="redoText" data-icon="redo" data-tip="redoEdit"></button>
+      <b class="divider"></b>
+      <button id="autoFit" data-tip="autoFit" data-icon="wide"></button>
       <button id="minus" data-icon="minus" data-tip="smaller"></button>
       <button id="fit" data-t="fit"></button>
       <button id="plus" data-icon="plus" data-tip="larger"></button>
     </div>
     <div id="desk">
-      <div id="board"><canvas data-tip="sourceJump" id="sheet" aria-label="A4"></canvas></div>
+      <div id="board"><div id="frame"><canvas data-tip="sourceJump" id="sheet" aria-label="A4"></canvas>
+       <svg viewBox="0 0 1240 1754" id="hitBox" aria-hidden="true"><polygon id="hitShape" points=""></polygon></svg></div></div>
     </div>
-    <div id="pager">
+    <div id="pager"><span id="editHint" data-t="editLine"></span>
       <button id="prev" data-icon="left" data-tip="prev"></button>
       <select id="pages" aria-label="Page"></select>
       <span id="total"></span>
@@ -199,12 +209,15 @@ dialog .bar{justify-content:space-between}
         <h3 data-t="hand"></h3>
         <div class="flex">
           <select id="face" aria-label="Typeface"><option value="pen">Quillplane Pen</option>
+            <option value="patrickhand">Patrick Hand</option><option value="indieflower">Indie Flower</option>
+            <option value="kalam">Kalam</option>
             <option value="system" data-t="system"></option></select>
           <button class="border" id="font" data-icon="upload" data-tip="font"></button>
         </div>
         <label data-t="hanLabel" for="han"></label>
         <select id="han"><option value="flow" data-t="hanFlow"></option>
           <option value="print" data-t="hanPrint"></option>
+          <option value="round" data-t="round"></option><option value="slim" data-t="slim"></option><option value="swift" data-t="swift"></option>
           <option value="system" data-t="hanSystem"></option></select>
         <div id="coverage" style="font-size:12px;line-height:1.55;color:#5c6e87;margin-top:6px"></div>
         <div id="hanPanel">
@@ -257,6 +270,7 @@ dialog .bar{justify-content:space-between}
 <button id="download" class="primary block" data-t="download" data-icon="download"></button>
   </div>
 </dialog>
+@@workspace.html@@
 @@studio.html@@
 <dialog id="strokeDialog">
 <div class="bar"><h2 data-t="replay"></h2><button class="close" data-icon="close" data-tip="close"></button></div>
@@ -280,7 +294,7 @@ dialog .bar{justify-content:space-between}
   <div class="bar"><h2 data-icon="book" data-t="syntax"></h2><button class="close" data-icon="close" data-tip="close"></button></div>
   <div class="body"><p data-t="intro"></p><pre id="legend"></pre><p data-t="limit"></p><button id="about" data-t="license"></button></div>
 </dialog>
-<dialog id="credits"><div class="bar"><h2>Quillplane 2.2 · Han</h2><button class="close" data-icon="close" data-tip="close"></button></div>
+<dialog id="credits"><div class="bar"><h2>Quillplane 2.3 · Studio</h2><button class="close" data-icon="close" data-tip="close"></button></div>
 <pre class="body">Quillplane Han • 2026-12-20
 Make Me a Hanzi — https://github.com/skishore/makemeahanzi
 Modified graphics.txt. Extracted medians, reduced control points and encoded coordinates in 8 bits. Redistributable under the Arphic Public License. No warranty.
@@ -291,6 +305,8 @@ Modified graphics.txt. Extracted medians, reduced control points and encoded coo
 @@LICENSE@@
 
 @@OFL.txt@@
+
+@@credits@@
 </pre></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -397,8 +413,12 @@ const letters = s => !segmenter || /^[\x20-\x7e]*$/.test(s) ? Array.from(s) :
 // Quillplane Han, 2026-12-20. Make Me a Hanzi graphics.txt median paths
 // simplified and converted to 8-bit coordinates. Data under Arphic Public License.
 // Copyright (C) 1999 Arphic Technology Co., Ltd. See ARPHICPL.TXT.
+@@camera.js@@
+@@desktop.js@@
+@@direct.js@@
 @@profile.js@@
 @@han.js@@@@engine.js@@const defaults={
+  ...desktopDefaults,
   han:"flow",tempo:57,links:40,structure:58,useProfile:false,profile:null,influence:90,
   header:'Signals & systems', footer:'Study notes', ink:'#214395', paper:'ruled',
   face:'pen', size:46, spacing:63, variation:66, pressure:108, slant:1, seed:142,
@@ -437,13 +457,16 @@ const letters = s => !segmenter || /^[\x20-\x7e]*$/.test(s) ? Array.from(s) :
   added:['已录入','Recorded'],kept:['种写法','variants'],limitPad:['每个字最多 8 种写法','Up to 8 variants per glyph'],
   changes:['替换当前文稿？请先保存需要保留的内容。','Replace this document? Save any changes first.'],
   stats:['字符','chars'],pages:['页','pages'],blank:['处留空','blanks'],
-  intro:['普通文字直接粘贴即可。用下列标记分题、写公式、画图或留空。双击预览文字可定位原文。按 Ctrl / ⌘ + S 保存项目。','Paste text directly. Use the marks below for sections, math, diagrams and practice blanks. Double-click a preview line to locate its source. Ctrl / ⌘ + S saves your project.'],
-  limit:['支持常用 LaTeX 数学子集。文件仅在当前设备处理，无自动保存。项目包含正文、设置和笔迹样本，不含本机导入的字体。','Common LaTeX math subset. Files stay local, without autosave. Projects include text, settings and recorded strokes. Reopen imported font files separately.'],
+  intro:['普通文字直接粘贴即可。用下列标记分题、写公式、画图或留空。点击纸上的字或公式即可编辑，也可定位原文。按 Ctrl / ⌘ + S 保存项目。','Paste text directly. Use the marks below for sections, math, diagrams and practice blanks. Click handwriting to edit text and formulas on the page. Ctrl / ⌘ + S saves your project.'],
+  limit:['支持常用 LaTeX 数学子集。文件仅在当前设备处理，无自动保存。项目包含正文、设置、纸张照片和笔迹样本，不含本机导入的字体。','Common LaTeX math subset. Files stay local, without autosave. Projects include text, settings, paper photos and recorded strokes. Reopen imported font files separately.'],
   license:['版本与开源许可','Version and licenses'],fontAgain:['请重新导入项目使用的字体文件','Reload your local font file'],
   tooBig:['文件过大','File too large'],invalid:['无效的项目文件','Invalid project file'],
   empty:['请先输入内容','Write something first'],fontFail:['无法加载字体','Could not load font']
 };
+Object.assign(words,desktopWords);
 const icons={
+  panelL:'M3 4h18v16H3ZM9 4v16', panelR:'M3 4h18v16H3ZM15 4v16',
+  redo:'M21 11a9 9 0 1 0-2 7M21 5v6h-6',wide:'M3 5v14m18-14v14M6 12h12m-3-3 3 3-3 3M9 9l-3 3 3 3',
   folder:'M3 18V5h7l3 3h8v3M3 19l3-8h16l-3 8Z',save:'M4 3h13l4 4v14H3V3ZM7 3v6h9V3M7 21v-8h10v8',
   download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
   doc:'M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6m-6 4h5',plus:'M12 5v14M5 12h14',minus:'M5 12h14',
@@ -537,10 +560,11 @@ function setupStyle(){
   });
   $('shuffle').onclick=()=>{o.seed=Math.floor(Math.random()*999999999);sync();change();};
   $('reset').onclick=()=>{
-    o={...defaults,samples:o.samples,profile:o.profile,header:o.header,footer:o.footer};sync();change();
+    o={...defaults,paperImage:o.paperImage,photoData:o.photoData,samples:o.samples,profile:o.profile,header:o.header,footer:o.footer};sync();change();
   };
 }
 function styleLabels(){
+  refreshPanel();
   updateChineseControls();
   for(const id of Object.keys(sliders)){
     $(id+'Out').textContent=o[id]+(['pressure','variation','slant'].includes(id)?'%':'');
@@ -552,6 +576,8 @@ function styleLabels(){
   all('[data-paper]').forEach(b=>b.classList.toggle('chosen',b.dataset.paper===o.paper));
 }
 function sync(){
+  for(const key of [...Object.keys(extraRanges),'photoFit','deskTone'])$(key).value=o[key];
+  for(const key of ['usePhoto','furniture'])$(key).checked=o[key];
   for(const key of ['header','footer','seed','face','ink','han','tempo','structure','links',...Object.keys(sliders)])$(key).value=o[key];
   for(const key of ['texture','compact','useProfile'])$(key).checked=o[key];
   styleLabels();
@@ -577,6 +603,7 @@ function fitPreview(){
   $('fit').textContent=zoom===1?t('fit'):Math.round(zoom*100)+'%';
 }
 function show(){
+  clearHit();
   if(!pages.length)return;
   current=clamp(current,0,pages.length-1);
   drawPage($('sheet'),pages[current],current+1,o,practice);
@@ -613,7 +640,7 @@ function update(jump=false){
   return valid;
 }
 function change(jump=false){
-  dirty=true;clearTimeout(timer);timer=setTimeout(()=>update(jump),180);
+  dirty=true;clearTimeout(timer);timer=setTimeout(()=>update(jump),jump?165:80);
 }
 function move(i){
   current=i;show();$('desk').scrollTo(0,0);
@@ -624,6 +651,7 @@ function setMode(m){
   else {show();toast(t('exportHelp'));}
 }
 function insert(what){
+  saveEdit();
   const start=src.selectionStart, end=src.selectionEnd;
   const selected=src.value.slice(start,end);
   const at=start===0?0:src.value.lastIndexOf('\n',start-1)+1;
@@ -660,16 +688,17 @@ function saveProject(){
 }
 function loadText(value,base,cfg){
   value=value.replace(/\r\n?/g,"\n");
-  src.value=value; o=cfg;fileBase=base||'Quillplane';
+  src.value=value; o=cfg;resetEdits();fileBase=base||'Quillplane';
   current=0;practice=false;zoom=1;dirty=false;src.scrollTop=0;
   sync();highlight();update();
 }
 async function importDocument(file){
-  if(file.size>7e6)throw Error(t('tooBig'));
+  if(file.size>15e6)throw Error(t('tooBig'));
   const name=file.name.replace(/(\.quill)?\.[^.]+$/i,'');
   const text=await file.text();
   if(/\.json$/i.test(file.name)){
     const obj=decodeProject(JSON.parse(text));
+    if(obj.options.photoData)obj.options.paperImage=await Photo.decode(obj.options.photoData);
     loadText(obj.source,name,obj.options);
     if(obj.needsFont)toast(t('fontAgain'));
   }else{
@@ -765,7 +794,7 @@ function setupPad(){
 @@studio.js@@
 @@replay.js@@function setup(){
   setupHanReplay();setupStudio();
-  setupStyle();setupPad();translate();
+  setupStyle();setupPad();desktopSetup();translate();
   $('lang').onclick=()=>{lang=1-lang;translate();sync();update();};
   $('help').onclick=()=>$('manual').showModal();
   $('hanLicense').onclick=()=>$('credits').showModal();
@@ -782,7 +811,7 @@ function setupPad(){
   $('plus').onclick=()=>{zoom=Math.min(4,zoom+.25);fitPreview();};
   $('minus').onclick=()=>{zoom=Math.max(.5,zoom-.25);fitPreview();};
   $('fit').onclick=()=>{zoom=1;fitPreview();};
-  src.oninput=()=>{highlight();change(true);};
+  src.oninput=()=>{rememberInput();highlight();change(true);};
   src.onscroll=()=>{$('highlight').scrollTop=src.scrollTop;};
   $('save').onclick=saveProject;
   const confirmLoad=()=>!dirty||confirm(t('changes'));
@@ -810,21 +839,6 @@ function setupPad(){
   $('onlyPart').onclick=()=>{
     const group=pages.map((p,i)=>p.key===pages[current].key?i+1:0).filter(Boolean);
     $('range').value=group.length===1?group[0]:group[0]+'-'+group.at(-1);
-  };
-  $('sheet').ondblclick=e=>{
-    if(!valid)return;
-    const rect=$('sheet').getBoundingClientRect();
-    const y=(e.clientY-rect.top)*H/rect.height;
-    const match=pages[current].blocks.find(p=>y>=p.y-p.b.a-3&&y<=p.y+p.b.d+3);
-    if(!match)return;
-    if(innerWidth<=1000)document.querySelector('[data-pane="edit"]').click();
-    const lines=src.value.split('\n');
-    const prefix=lines.slice(0,match.n-1).join('\n');
-    const pos=prefix.length+(match.n>1?1:0);
-    src.focus();src.setSelectionRange(pos,pos+lines[match.n-1].length);
-    const mirror=$('highlight').children[match.n-1];
-    if(mirror)src.scrollTop=Math.max(0,mirror.offsetTop-src.clientHeight*.35);
-    $('highlight').scrollTop=src.scrollTop;
   };
   $('download').onclick=download;
   window.addEventListener('keydown',e=>{

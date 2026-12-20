@@ -1,7 +1,7 @@
 function updateChineseControls(){
   const off=o.han==='system'||(o.face==='upload'&&!!o.fontFamily);
   for(const id of ['tempo','structure','links','useProfile']){
-    $(id).disabled=off||(id==='links'&&o.han!=='flow');
+    $(id).disabled=off||(id==='links'&&!['flow','swift'].includes(o.han));
   }
   $('useRow').hidden=!o.profile;
   $('profileLabel').textContent=off?t('profileOff'):o.profile?
@@ -45,7 +45,7 @@ function setupStudio(){
   function preview(){
     const profile=current(),mix=Number($('trialMix').value);
     const line='清风徐来山水之间';
-    const opts={...o,ink:'#214395',face:'pen',samples:{},han:o.han==='print'?'print':'flow',
+    const opts={...o,ink:'#214395',face:'pen',samples:{},han:o.han==='system'?'flow':o.han,
       profile,influence:mix};
     for(const id of ['tryBase','tryNew']){
       const target=$(id),c=target.getContext('2d');

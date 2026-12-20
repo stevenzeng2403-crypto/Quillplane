@@ -9,8 +9,8 @@ using System.Windows.Forms;
 [assembly: AssemblyDescription("Quillplane - offline handwriting editor")]
 [assembly: AssemblyProduct("Quillplane")]
 [assembly: AssemblyCopyright("Quillplane contributors, MIT. Latin data under SIL OFL 1.1. Chinese data under Arphic Public License.")]
-[assembly: AssemblyVersion("2.2.0.0")]
-[assembly: AssemblyFileVersion("2.2.0.0")]
+[assembly: AssemblyVersion("2.3.0.0")]
+[assembly: AssemblyFileVersion("2.3.0.0")]
 
 internal static class Launcher
 {

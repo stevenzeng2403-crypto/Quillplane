@@ -86,22 +86,22 @@ const HanInk=(()=>{
     c.closePath();c.fill();
   }
   function draw(c,ch,f,w,o,rnd,v,progress=Infinity){
-    const lines=paths(ch),fast=o.han==='flow';
+    const lines=paths(ch), fast=o.han==='flow'||o.han==='swift', round=o.han==='round', slim=o.han==='slim';
     const rand=()=>rnd()*2-1;
-    const rate=o.tempo/100, speed=fast?.57+rate*.77:.28+rate*.36;
+    const rate=o.han==='swift'?.64+.36*o.tempo/100:o.tempo/100, speed=fast?.57+rate*.77:.28+rate*.36;
     const profile=o.useProfile&&o.profile?o.profile:null;
     const blend=profile?o.influence/100:0;
-    const scale=.88*f/1024;
+    const scale=(round?.825:.88)*f/1024;
     const pressure=(o.pressure/100)**.83*(1+blend*((profile?.weight||1)-1));
-    const base=Math.max(35,53-lines.length*.84)*pressure*(fast?1.065-rate*.21:1.04-rate*.071);
-    const shear=fast?.039+.203*rate:.005+.037*rate, lift=fast?.009+.057*rate:0;
+    const base=(round?1.33:slim?.74:o.han==='swift'?.92:1)*Math.max(35,53-lines.length*.84)*pressure*(fast?1.065-rate*.21:1.04-rate*.071);
+    const shear=o.han==='swift'?.32:round?-.065:slim?.075:fast?.039+.203*rate:.005+.037*rate, lift=fast?.009+.057*rate:0;
     const lean=shear*(1-blend)+(profile?.lean||0)*blend;
     const uphill=lift*(1-blend)+((profile?.rise||0)-.088)*blend;
-    const ratio=1+blend*((profile?.width||1)-1);
+    const ratio=(round?1.08:slim?.78:o.han==='swift'?.93:1)+blend*((profile?.width||1)-1);
     const {best,shapes}=HanStructure.analyze(ch,lines);
     const drift=v*o.structure/100*speed;
     const pivot=rand()*57*drift,shift=rand()*49*drift,stretch=rand()*.102*drift;
-    c.save();c.translate(w/2,-.293*f);c.scale(scale,scale);
+    c.save();c.translate(w/2,-.293*f);c.scale(scale,scale*(round?.90:slim?1.075:1));
     const qx=rand()*3.14,qy=rand()*3.14;
     let tail,origin;
     let number=0;
@@ -130,7 +130,7 @@ const HanInk=(()=>{
         c.bezierCurveTo(tail[0]+reach,tail[1]+reach,head[0]-reach,head[1]-reach*.38,...head);
         c.stroke();c.restore();
       }
-      const curve=centerline(pts,fast,(rand()*.048*v-.011)*speed,rate);
+      const curve=centerline(pts,fast||round,(rand()*.048*v-.011)*speed,round?1:rate);
       const bow=(profile?.[shapes[number]]||0)*blend;
       if(bow){
         const dx=curve.at(-1)[0]-head[0],dy=curve.at(-1)[1]-head[1];
@@ -153,6 +153,10 @@ const HanInk=(()=>{
         }
         ink(c,partial,weight,fast);
         c.fillStyle='#ce4c38';c.beginPath();c.arc(...partial.at(-1),25,0,Math.PI*2);c.fill();
+      }else if(round){
+        c.lineCap=c.lineJoin='round';c.lineWidth=weight*.88;c.beginPath();c.moveTo(...head);
+        for(const point of curve.slice(1))c.lineTo(...point);
+        c.stroke();
       }else ink(c,curve,weight,fast);
       number++;
       tail=pts.at(-1);

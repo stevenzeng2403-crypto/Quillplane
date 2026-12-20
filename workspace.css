@@ -1,0 +1,73 @@
+:root{--blue:#2653ce;--tint:#edf3ff;--line:#e2e8f1;--sub:#596a84;--ink:#1e304a}
+[hidden]{display:none!important}
+header{height:61px;padding:0 18px;z-index:1}
+.brand strong{letter-spacing:-.8px;font-size:22px}
+#desktopActions{display:flex;gap:2px;border-right:1px solid var(--line);padding-right:9px}
+#desktopActions button{padding:5px 7px}
+.hideSource #focus,.hideInspector #rightPanel{color:var(--blue);background:var(--tint)}
+#frame{position:relative}
+#hitBox{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#hitShape{fill:#427af212;stroke:#2857cc9e;stroke-width:2.5;stroke-dasharray:9 6}
+#sheet{cursor:text;box-shadow:0 14px 38px #1c34551c,0 2px 4px #1c34551a}
+#desk{background:radial-gradient(#d4dde9 .75px,transparent 1px) 5px 5px/18px 18px,#eaf0f7}
+#view .bar{padding:0 11px;gap:2px;container-type:inline-size}
+#view .bar button{padding:4px 7px}
+#view .switch button{padding:4px 10px}
+#pager{border-radius:11px;bottom:11px}
+#editHint{color:#61708a;font-size:12px;margin-inline:8px 5px;border-right:1px solid var(--line);padding-right:13px}
+#toolTabs{display:flex;gap:3px;padding:6px;margin:10px 15px 0;background:#eff3f9;border-radius:10px}
+#toolTabs button{padding:5px 3px;font-size:13px;flex:1;min-height:29px}
+#toolTabs button[aria-selected=true]{background:white;box-shadow:0 1px 4px #1e33531b;color:var(--blue);font-weight:650}
+#style .bar,#edit .bar,#view .bar{height:48px}
+.controls{padding:0 18px 18px;scrollbar-gutter:stable}
+.controls .group{padding:15px 0}
+.controls h3{color:#293d5a;font-size:14px}
+.controls label{font-size:13px}
+.controls .parameter{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.controls output{color:var(--blue);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.controls small,.inlineBody small{display:block;font-size:12px;line-height:1.55;color:var(--sub);margin-top:7px}
+#penSample{display:block;width:100%;background:repeating-linear-gradient(transparent 0 30px,#c5bcaa42 30px 31px),#fffdf6;border-radius:8px;border:1px solid #ebe6d9}
+#style #inks{padding:6px}
+#style #openStudio{border:1px solid #c8d9fb}
+#style .wide{border-style:solid;background:white;border-color:var(--line);color:#3c5271}
+#style .wide:hover{color:var(--blue);background:var(--tint)}
+#importPhoto{width:100%;padding:16px;border:1px dashed #9bb8ed;background:#f1f6ff;color:var(--blue);font-size:13px}
+.thumbRow{margin:15px 0;gap:13px}
+#paperThumb{width:75px;height:93px;object-fit:contain;border:1px solid var(--line);background:#f3f5fa;border-radius:7px}
+#imageOptions .check{margin:0}
+#imageOptions button{font-size:12px;padding:5px}
+#imageOptions #removePaper{color:#a84232}
+#sceneList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#sceneList button{padding:5px;flex-direction:column;font-size:12px;border:1px solid var(--line);gap:6px;border-radius:9px}
+#sceneList canvas{width:100%;display:block;border-radius:5px}
+#sceneList button[aria-pressed=true]{color:var(--blue);box-shadow:0 0 0 1px var(--blue);border-color:var(--blue);background:#f0f6ff}
+#inlineDialog{position:fixed;margin:0;inset:auto;width:min(560px,94vw);max-height:85dvh;border:1px solid #ccdbf6;border-radius:13px;box-shadow:0 8px 38px #09204c30}
+#inlineDialog::backdrop{background:transparent;backdrop-filter:none}
+#inlineDialog .bar{background:#f7faff;height:39px;padding:0 9px 0 14px;color:#234fba}
+#inlineDialog .bar button{font-size:12px}
+.inlineBody{padding:10px 14px 12px}
+#draft{display:block;width:100%;resize:vertical;min-height:62px;max-height:31vh;border-radius:7px;outline:none;border:1px solid #c8d6ea;font:16px/1.55 Consolas,"Microsoft Yahei",monospace;padding:8px 10px}
+#draft:focus{border-color:var(--blue);box-shadow:0 0 0 2px #3262e21a}
+#editTools,#quickFields{display:flex;flex-wrap:wrap;gap:5px}
+#editTools:not(:empty){margin:0 0 10px}
+#editTools button{background:#edf2fb;color:#284982;font:600 16px Georgia,serif;min-width:27px;min-height:29px;padding:4px 5px}
+#editTools button:hover{background:#d6e3f9}
+#quickFields small{width:100%}
+#quickFields input{height:30px;padding:0 6px;text-align:center;font-size:14px}
+#editMsg{color:#a2421c;line-height:1.5;font-size:13px;margin:8px 0}
+#foot{padding:0 8px 0 12px}
+#stats{font-size:11px}
+#foot button{padding-inline:6px}
+#editor #source,#editor #highlight{padding:16px;line-height:1.86}
+@media(min-width:1001px){
+ main{--left:clamp(290px,25vw,465px);--right:clamp(282px,22vw,355px);grid-template-columns:var(--left) minmax(0,1fr) var(--right)}
+ .hideSource main{--left:0px}.hideInspector main{--right:0px}
+ .hideSource #edit,.hideInspector #style{visibility:hidden;overflow:hidden}
+ #view{min-width:0}
+ #style .controls{flex:1}
+}
+@media(max-width:1000px){#desktopActions{display:none}.controls{flex:1}#toolTabs{width:min(92%,490px);margin:10px auto 0}}
+@media(max-width:650px){#editHint,#autoFit,#view .bar .divider{display:none}#view .bar{gap:0;padding:0 4px}
+ #view .bar button{padding:3px 5px}#view .switch button{padding:4px 6px}header{height:52px}
+ .inlineBody{padding:9px}.inlineBody small{font-size:11px}}
+@container(max-width:420px){#autoFit,#view .bar .divider{display:none}#view .bar button{padding-inline:4px}}

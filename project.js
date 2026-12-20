@@ -40,7 +40,7 @@ function decodeProject(obj){
   }
   if(!stocks.includes(z.paper)||!/^#[a-f0-9]{6}$/i.test(z.ink))throw Error('Invalid paper or ink');
   o.paper=z.paper; o.ink=z.ink;
-  o.han=['flow','print','system'].includes(z.han)?z.han:'flow';
+  o.han=['flow','print','system','swift','round','slim'].includes(z.han)?z.han:'flow';
   for(const key of ['tempo','links','structure','influence']){
     if(z[key]===undefined)continue;
     if(!Number.isInteger(z[key])||z[key]<0||z[key]>100)throw Error('Invalid '+key);
@@ -48,12 +48,26 @@ function decodeProject(obj){
   }
   o.profile=ScriptProfile.decode(z.profile);
   o.useProfile=!!o.profile&&z.useProfile===true;
-  o.face=z.face==='system'?'system':'pen';
+  o.face=latinFaces.includes(z.face)||z.face==='system'?z.face:'pen';
+  for(const [id,[min,max]] of Object.entries(extraRanges)){
+    if(z[id]===undefined)continue;
+    if(!Number.isInteger(z[id])||z[id]<min||z[id]>max)throw Error('Invalid '+id);
+    o[id]=z[id];
+  }
+  for(const id of ['usePhoto','furniture'])if(typeof z[id]==='boolean')o[id]=z[id];
+  if(Object.hasOwn(scenes,z.scene)&&typeof z.scene==='string')o.scene=z.scene;
+  if(['slate','oak','walnut'].includes(z.deskTone))o.deskTone=z.deskTone;
+  if(['cover','contain','stretch'].includes(z.photoFit))o.photoFit=z.photoFit;
+  if([0,1,2,3].includes(z.turn))o.turn=z.turn;
+  if(z.photoData){
+    if(typeof z.photoData!=='string'||z.photoData.length>7e6||!z.photoData.startsWith('data:image/jpeg;base64,'))throw Error('Invalid paper');
+    o.photoData=z.photoData;
+  }else o.usePhoto=false;
   o.samples=validateSamples(z.samples);
   return {options:o,source:obj.source,needsFont:z.face==='upload'};
 }
 function serialize(source,o){
-  const options={...o};delete options.fontFamily;
+  const options={...o};delete options.fontFamily;delete options.paperImage;
   return JSON.stringify({app:'Quillplane',version:2,source,options});
 }
 function selectPages(pages,key,num){

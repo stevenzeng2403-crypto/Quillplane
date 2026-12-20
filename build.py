@@ -8,7 +8,14 @@ def read(name):
 
 def build():
     page=read('index.template.html')
-    files=['studio.html','studio.css','studio.js','profile.js','replay.js',
+    css=[];credits=[]
+    for path in sorted((ROOT/'fonts').glob('*.ttf')):
+        fam=path.name.split('-')[0]
+        data=base64.b64encode(path.read_bytes()).decode()
+        css.append("@font-face{font-family:"+fam+";src:url(data:font/ttf;base64,"+data+") format('truetype');font-display:swap}")
+        credits.append(path.name+' — https://github.com/google/fonts/tree/main/ofl/'+fam+'\n'+read('fonts/'+fam+'-OFL.txt'))
+    page=page.replace('@@fonts@@','\n'.join(css)).replace('@@credits@@',html.escape('\n\n'.join(credits)))
+    files=['camera.js','desktop.js','direct.js','workspace.css','workspace.html','studio.html','studio.css','studio.js','profile.js','replay.js',
            'strings.js','han.js','engine.js','layout.js','export.js','project.js',
            'LICENSE','ARPHICPL.TXT','OFL.txt','han.b64','latin.json']
     for name in files:
@@ -46,3 +53,4 @@ if __name__=='__main__':
         end='\n})();\n</script>'
         assert page.count(end)==1
         write('test.html',page.replace(end,'\n'+read('test.js')+end))
+        write('test-studio.html',page.replace(end,'\n'+read('test-studio.js')+end))

@@ -124,7 +124,7 @@
     document.body.style.cssText='display:block;height:auto;overflow:auto';
     out.style.cssText='width:100%;max-width:1420px;display:block';
     const save=el('button','primary','PNG');
-    save.onclick=()=>out.toBlob(blob=>saveBlob(blob,'Quillplane-Han22-Compare.png'));
+    save.onclick=()=>out.toBlob(blob=>saveBlob(blob,'Quillplane-Han23-Compare.png'));
     document.body.append(save,out,info);
   }catch(err){document.body.textContent='FAILED '+err.stack+' '+JSON.stringify(summary);}
 })();

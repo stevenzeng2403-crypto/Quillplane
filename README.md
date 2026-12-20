@@ -4,7 +4,23 @@
 
 Quillplane is a browser-based handwriting editor for Chinese and English notes, equations and practice sheets. Open `docs/index.html` locally to try it offline. No account or installation is required.
 
-**[在线试用 · Live demo](https://stevenzeng2403-crypto.github.io/Quillplane/)**　·　**[Windows 免安装版](https://github.com/stevenzeng2403-crypto/Quillplane/releases/download/v2.2.0/Quillplane-Han22-Windows.zip)**　·　[离线网页版](https://github.com/stevenzeng2403-crypto/Quillplane/releases/download/v2.2.0/Quillplane-Han22.html)　·　[版本说明](https://github.com/stevenzeng2403-crypto/Quillplane/releases/tag/v2.2.0)
+**[在线试用 · Live demo](https://stevenzeng2403-crypto.github.io/Quillplane/)**　·　**[Windows 免安装版](https://github.com/stevenzeng2403-crypto/Quillplane/releases/download/v2.3.0/Quillplane-Han23-Windows.zip)**　·　[离线网页版](https://github.com/stevenzeng2403-crypto/Quillplane/releases/download/v2.3.0/Quillplane-Han23.html)　·　[版本说明](https://github.com/stevenzeng2403-crypto/Quillplane/releases/tag/v2.3.0)
+
+## 2.3 · 纸面编辑与拍摄效果
+
+![六种导出效果](docs/scenes.jpg)
+
+**直接改纸面**　单击正文、标题、图形、页眉或页脚就能编辑。改动会实时预览，按 Enter 应用，Esc 取消。点正文下方的空白处可以在段落末尾新增一行。长段落自动换行时，会打开对应的整段原文。练习版隐藏的答案不能直接编辑，切回完整笔记即可修改。
+
+**改公式**　点击独立公式或段落中的行内公式，可以在下方的小框里改数字和变量。工具栏可插入分数、根式、上下标、求和、积分和矩阵。公式框里按 Tab 可跳到下一个花括号里的字段。支持常用 LaTeX 子集，不包含完整 TeX 环境或自动计算。更改题目中的数值后，请自行核对结果。
+
+**导入你自己的纸张**　在「纸张」选择、拖入或粘贴 JPG、PNG、WebP 图片。建议用正面拍摄、光线均匀的纸张照片。可旋转、裁切、调整位置或叠加格线。底图会在本机转为 JPEG，最长边至多 2520 像素。项目会包含压缩底图，分享前请留意隐私。所有页面共用同一张底图。
+
+**调整光影**　在「光影」选择窗边晨光、暖灯夜读、百叶午后、冷调书桌、阴天柔光，或者保留干净的原稿。可调整桌面、色温、颗粒、暗角、旋转、透视及留边。导出 PNG 和 PDF 都会保留效果。
+
+**桌面操作**　顶部两个面板按钮可隐藏左右栏，Ctrl 或 ⌘ 加滚轮可缩放纸张。按 Page Up 或 Page Down 翻页。文稿修改支持撤销和重做。排版页可调字距、正文起点、公式大小、字形旋转幅度等。新选项会保存到项目中。旧版请保留原项目副本。
+
+[下载上一个版本 2.2.0](https://github.com/stevenzeng2403-crypto/Quillplane/releases/tag/v2.2.0)
 
 ![同一段文字的四种笔迹效果](docs/handwriting.png)
 
@@ -42,7 +58,7 @@ Quillplane is a browser-based handwriting editor for Chinese and English notes, 
 python build.py --test
 ~~~
 
-生成的 Quillplane.html 为单文件程序。用浏览器打开 test.html 可运行本地测试，包含 6 个模拟校准样字、未录入字对比、旧项目兼容、风格参数导入导出、标点断笔和导出文件头验证。测试页面顶部可以保存对照图。单独构建应用可省略 --test。
+生成的 Quillplane.html 为单文件程序。用浏览器打开 test.html 可运行本地测试，包含 6 个模拟校准样字、未录入字对比、旧项目兼容、风格参数导入导出、标点断笔和导出文件头验证。测试页面顶部可以保存对照图。打开 test-studio.html 可检查 2.3 的照片、字体、纸面编辑和光影功能。单独构建应用可省略 --test。
 
 运行 `python build.py --pages` 可以同时刷新 `docs/index.html`。更新线上示例时，将这个文件和源码一起提交。
 
@@ -54,6 +70,8 @@ python build.py --test
 | profile.js、han.js | 特征统计、笔画分组、牵丝、压感绘制 |
 | studio.html、studio.css、studio.js、replay.js | 个人笔迹校准与笔顺回放 |
 | engine.js、layout.js | 字形、公式、图形、分页 |
+| desktop.js、workspace.css、workspace.html | 桌面布局与控制面板 |
+| direct.js、camera.js | 纸面编辑、底图和镜头光影 |
 | project.js、export.js | 项目格式与文件导出 |
 
 ## 反馈与贡献
@@ -66,3 +84,5 @@ python build.py --test
 
 - 汉字数据源为 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) 的 graphics.txt。2026-12-20 提取并简化了中线点列，将坐标量化为 8 位并转换成 han.b64，共 9,574 个字及部件。修改后的数据沿用 Arphic Public License，见 ARPHICPL.TXT。Copyright (C) 1999 Arphic Technology Co., Ltd. 无担保。若需重新生成，可运行 python pack.py graphics.txt。上游版本可能变动。
 - 英文笔迹 Quillplane Pen 使用修改后的 [Caveat](https://github.com/googlefonts/caveat) 字形子集，见 OFL.txt。
+
+- 新增 [Indie Flower](https://github.com/google/fonts/tree/main/ofl/indieflower)、[Patrick Hand](https://github.com/google/fonts/tree/main/ofl/patrickhand)、[Kalam](https://github.com/google/fonts/tree/main/ofl/kalam) 三款英文字体。原始字体及各自的 SIL Open Font License 保存在 fonts 目录。新增圆头、清瘦、疾书三种中文运笔风格，沿用原有汉字笔画数据。

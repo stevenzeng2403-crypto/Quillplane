@@ -8,10 +8,11 @@ class Pen {
     const v=o.variation/100*(math?.38:1);
     const userFont=o.face==='upload' && o.fontFamily;
     const han=!userFont && o.han!=='system' && HanInk.has(ch);
-    const usePath=variants && !userFont && o.face!=='system';
-    const size=east.test(ch)?f*.78:(usePath?f:f*.77);
+    const usePath=variants && !userFont && o.face==='pen';
+    const special=latinFaces.includes(o.face)&&!east.test(ch);
+    const size=east.test(ch)?f*.78:(usePath?f:special?f*.825:f*.77);
     const family=userFont?o.fontFamily+', '+systemCJK:
-      (east.test(ch)?systemCJK:'"Segoe Print","Bradley Hand","DejaVu Sans",sans-serif');
+      (east.test(ch)?systemCJK:special?'"'+o.face+'", "Segoe Print", sans-serif':'"Segoe Print","Bradley Hand","DejaVu Sans",sans-serif');
     const font=size+'px '+family;
     let w;
     if (ch===' ') return box(f*(math?.26:.31),0,0);
@@ -25,17 +26,17 @@ class Pen {
       }
       w=this.metrics.get(key);
     }
-    const gap=f*(math?.067:.029);
+    const gap=f*(math?.067:.029+o.tracking/100);
     return box(w+gap, f*(math?.76:.84), f*(math?.24:.285), (c,x,y,k)=>{
       const rnd=random(k ^ hash(ch)), noise=()=>rnd()*2-1;
       let endpoints;
-      const parent=han && !math && o.links && o.han==='flow' && !samples?.length?c.getTransform():null;
+      const parent=han && !math && o.links && ['flow','swift'].includes(o.han) && !samples?.length?c.getTransform():null;
       c.save();
-      c.translate(x+w*.5+noise()*f*.018*v,y+noise()*f*.037*v);
-      c.rotate(noise()*.066*v);
+      c.translate(x+w*.5+noise()*f*.018*v,y+noise()*f*.037*v*o.bounce/100);
+      c.rotate(noise()*.066*v*o.twist/100);
       c.transform(1+noise()*.052*v,0,-(o.slant/100+noise()*.06*v),1+noise()*.06*v,0,0);
       c.translate(-w*.5,0);
-      c.globalAlpha*=.98-Math.abs(noise())*.15*v;
+      c.globalAlpha*=(.98-Math.abs(noise())*.15*v)*o.opacity/100;
       if (samples?.length) {
         const s=samples[(k>>>0)%samples.length];
         const scale=Math.min(1.12,Math.max(.17,(w/f*1000+36)/s.width));
@@ -81,6 +82,9 @@ function highlighted(b, color) {
 
 // A restricted, non-executing TeX reader. No macros, files, HTML or network.
 const symbols=Object.freeze({
+  cdotp:'·',because:'∵',gets:'←',nrightarrow:'↛',parallel:'∥',sim:'∼',degree:'°',
+  arcsin:'arcsin',arccos:'arccos',sinh:'sinh',cosh:'cosh',arg:'arg',gcd:'gcd',cot:'cot',lg:'lg',
+  lceil:'⌈',rceil:'⌉',lfloor:'⌊',rfloor:'⌋',iff:'⇔',otimes:'⊗',oplus:'⊕',
   alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',varepsilon:'ε',zeta:'ζ',eta:'η',
   theta:'θ',vartheta:'ϑ',iota:'ι',kappa:'κ',lambda:'λ',mu:'μ',nu:'ν',xi:'ξ',pi:'π',
   rho:'ρ',sigma:'σ',tau:'τ',upsilon:'υ',phi:'ϕ',varphi:'φ',chi:'χ',psi:'ψ',omega:'ω',
@@ -198,9 +202,17 @@ function formula(pen,source,size) {
     const small=Math.max(10,.83*f);
     if(cmd==='frac'||cmd==='dfrac'||cmd==='tfrac')
       return {b:fraction(group(small,d+1),group(small,d+1),f)};
+    if(cmd==='sqrt'&&s[i]==='['){
+      i++;const degree=list(f*.52,d+1,']');
+      if(s[i++]!==']')throw Error('Missing ]');
+      const root=radical(group(f,d+1,true),f);
+      return {b:box(root.w+degree.w*.65,Math.max(root.a,degree.a+.36*f),root.d,(c,x,y,k)=>{
+        degree.paint(c,x,y-.36*f,k);root.paint(c,x+degree.w*.65,y,k+1);
+      })};
+    }
     if(cmd==='sqrt') return {b:radical(group(f,d+1,true),f)};
     if(cmd==='box'||cmd==='boxed') return {b:framed(group(f,d+1,true),f)};
-    if(['mathrm','mathit','text','operatorname'].includes(cmd)) return {b:group(f,d+1,true)};
+    if(['mathrm','mathit','text','operatorname','mathbf','mathsf'].includes(cmd)) return {b:group(f,d+1,true)};
     if(['sum','int','prod'].includes(cmd)){
       const b=txt({sum:'∑',int:'∫',prod:'∏'}[cmd],f*1.33);
       // The original templates used \sum{lower}{upper}.
