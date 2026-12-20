@@ -4,7 +4,7 @@
 
 Quillplane is a browser-based handwriting editor for Chinese and English notes, equations and practice sheets. Open `docs/index.html` locally to try it offline. No account or installation is required.
 
-**[下载 Windows 免安装版](https://github.com/stevenzeng2403-crypto/Quillplane/raw/refs/heads/main/downloads/Quillplane-Han22-Windows.zip)**　·　[下载离线网页版](https://github.com/stevenzeng2403-crypto/Quillplane/blob/main/docs/index.html?raw=true)
+**[Windows 免安装版](https://github.com/stevenzeng2403-crypto/Quillplane/releases/download/v2.2.0/Quillplane-Han22-Windows.zip)**　·　[离线网页版](https://github.com/stevenzeng2403-crypto/Quillplane/releases/download/v2.2.0/Quillplane-Han22.html)　·　[版本说明](https://github.com/stevenzeng2403-crypto/Quillplane/releases/tag/v2.2.0)
 
 ![同一段文字的四种笔迹效果](docs/handwriting.png)
 
@@ -12,7 +12,7 @@ Quillplane is a browser-based handwriting editor for Chinese and English notes, 
 
 ## 快速开始
 
-也可以下载仓库源码，解压后直接用浏览器打开 `docs/index.html`。
+[下载源码](https://github.com/stevenzeng2403-crypto/Quillplane/archive/refs/heads/main.zip) 后，解压并用浏览器打开 `docs/index.html` 即可试用。
 
 - Windows 免安装包解压后运行 Quillplane.exe。启动器使用本机浏览器，优先寻找 Edge 或 Chrome，并把内嵌网页写到系统临时目录。程序未做代码签名。
 - 单文件版先下载到本地，再用新版 Edge 或 Chrome 打开。聊天软件的文件预览可能禁止脚本运行。
